@@ -1,0 +1,81 @@
+#boot-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--background);
+    color: var(--text);
+}
+
+.boot-content {
+    width: 240px;
+    max-width: calc(100% - 48px);
+    text-align: center;
+}
+
+.boot-content h1 {
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+.boot-loader {
+    position: relative;
+    width: 140px;
+    height: 2px;
+    margin: 26px auto 14px;
+
+    background: var(--border);
+    overflow: hidden;
+}
+
+.boot-loader::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 40%;
+    height: 100%;
+    background: var(--text);
+
+    animation: boot-load 1.2s ease-in-out infinite;
+}
+
+#boot-status {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@keyframes boot-load {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(350%);
+    }
+}
+
+#boot-screen.boot-error .boot-loader {
+    display: none;
+}
+
+#boot-screen.boot-error #boot-status {
+    color: #c98b8b;
+    margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boot-loader::after {
+        animation: none;
+        width: 100%;
+        opacity: 0.5;
+    }
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Your desktop, right in the browser." />
+    <meta name="theme-color" content="#080808" />
+    <title>CloudOS</title>
+  </head>
+  <body>
+    <div id="boot-screen">
+      <div class="boot-content">
+        <h1>cloud/os</h1>
+        <div class="boot-loader"></div>
+        <p id="boot-status" role="status">Starting up...</p>
+      </div>
+    </div>
+
+    <!-- Keep this hidden until boot is done -->
+    <main id="desktop" aria-label="CloudOS desktop" hidden>
+      <div id="wallpaper" aria-hidden="true"></div>
+      <div id="desktop-icons"></div>
+
+      <!-- App windows go here -->
+      <div id="window-area"></div>
+
+      <div id="start-menu" hidden>
+        <div class="start-header">
+          <h2>Apps</h2>
+
+          <input
+            type="search"
+            id="app-search"
+            placeholder="Find an app"
+            aria-label="Find an app"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div id="app-list"></div>
+
+        <div class="start-footer">
+          <div id="current-user">
+            <span class="start-user-avatar" aria-hidden="true">G</span>
+            <span class="start-user-name">Guest</span>
+          </div>
+
+          <button
+            id="power-button"
+            type="button"
+            title="Power"
+            aria-label="Power options"
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v9" />
+              <path d="M6.3 6.3a8 8 0 1 0 11.4 0" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <footer id="taskbar">
+        <button
+          id="start-button"
+          type="button"
+          title="Apps"
+          aria-label="Open app menu"
+          aria-controls="start-menu"
+          aria-expanded="false"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 5H4v14h5" />
+            <path d="M15 5h5v14h-5" />
+            <path d="m14 7-4 10" />
+          </svg>
+        </button>
+
+        <div id="pinned-apps"></div>
+        <div id="running-apps"></div>
+
+        <div id="system-tray">
+          <button
+            id="network-button"
+            type="button"
+            title="Network"
+            aria-label="Network status"
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3 9a14 14 0 0 1 18 0" />
+              <path d="M6 13a9 9 0 0 1 12 0" />
+              <path d="M9 17a4.5 4.5 0 0 1 6 0" />
+              <circle cx="12" cy="20" r="0.7" fill="currentColor" />
+            </svg>
+          </button>
+
+          <button
+            id="notification-button"
+            type="button"
+            title="Notifications"
+            aria-label="Open notifications"
+            aria-controls="notification-panel"
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+              <path d="M10 21h4" />
+            </svg>
+          </button>
+
+          <button id="clock-button" type="button" title="Date and time">
+            <span id="system-time">00:00</span>
+            <span id="system-date">--</span>
+          </button>
+        </div>
+      </footer>
+
+      <div id="context-menu" hidden></div>
+
+      <aside id="notification-panel" aria-label="Notifications" hidden></aside>
+
+      <div id="notifications" aria-live="polite"></div>
+      <div id="dialog-container"></div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

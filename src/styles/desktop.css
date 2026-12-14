@@ -1,0 +1,345 @@
+#desktop {
+    position: fixed;
+    inset: 0;
+    isolation: isolate;
+    overflow: hidden;
+
+    --icon-width: 76px;
+    --icon-height: 82px;
+    --icon-size: 32px;
+    --icon-gap: 8px;
+    --desktop-padding: 14px;
+}
+
+#wallpaper {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-color: #080808;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    pointer-events: none;
+}
+
+#wallpaper[data-preset="midnight"] {
+    background-color: #080808;
+}
+
+#wallpaper[data-preset="minimal"] {
+    background-color: #181818;
+}
+
+#wallpaper[data-preset="forest"] {
+    background-color: #151c18;
+}
+
+#wallpaper[data-preset="ocean"] {
+    background-color: #141a20;
+}
+
+#wallpaper[data-fit="contain"] {
+    background-size: contain;
+}
+
+#wallpaper[data-fit="stretch"] {
+    background-size: 100% 100%;
+}
+
+#wallpaper[data-fit="center"] {
+    background-size: auto;
+}
+
+#wallpaper[data-fit="tile"] {
+    background-size: auto;
+    background-repeat: repeat;
+}
+
+#desktop-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: var(--taskbar-height);
+    z-index: 1;
+
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(auto-fill, var(--icon-height));
+    grid-auto-columns: var(--icon-width);
+    gap: var(--icon-gap);
+
+    padding: var(--desktop-padding);
+    align-content: start;
+    justify-content: start;
+
+    overflow: hidden;
+}
+
+.desktop-icon {
+    width: var(--icon-width);
+    height: var(--icon-height);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 5px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+
+    background: transparent;
+    color: var(--text);
+
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.desktop-icon:hover {
+    background: #191919;
+}
+
+.desktop-icon.is-selected {
+    background: #242424;
+    border-color: #484848;
+}
+
+.desktop-icon:focus-visible {
+    outline: 1px solid #999999;
+    outline-offset: -1px;
+}
+
+.desktop-icon-image {
+    width: var(--icon-size);
+    height: var(--icon-size);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #cccccc;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.desktop-icon-image svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1.5;
+}
+
+.desktop-icon-label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+
+    width: 100%;
+    overflow: hidden;
+
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.desktop-icon.is-dragging {
+    opacity: 0.45;
+}
+
+.desktop-icon.is-cut {
+    opacity: 0.5;
+}
+
+.desktop-icon.is-drop-target {
+    background: #303030;
+    border-color: #777777;
+}
+
+.desktop-icon.is-renaming .desktop-icon-label {
+    display: none;
+}
+
+.desktop-icon-rename {
+    width: 100%;
+    min-width: 0;
+
+    padding: 3px;
+    font-size: 11px;
+    text-align: center;
+
+    background: #111111;
+    border: 1px solid #666666;
+    border-radius: 2px;
+}
+
+.desktop-icon-shortcut {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 12px;
+    height: 12px;
+
+    background: #181818;
+    color: #dddddd;
+}
+
+.desktop-icon-status {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 7px;
+    height: 7px;
+
+    background: #999999;
+    border-radius: 50%;
+}
+
+.desktop-icon-image {
+    position: relative;
+}
+
+#desktop[data-icon-size="small"] {
+    --icon-width: 64px;
+    --icon-height: 68px;
+    --icon-size: 24px;
+}
+
+#desktop[data-icon-size="large"] {
+    --icon-width: 96px;
+    --icon-height: 104px;
+    --icon-size: 44px;
+}
+
+#desktop-icons[data-layout="horizontal"] {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: repeat(auto-fill, var(--icon-width));
+    grid-auto-rows: var(--icon-height);
+}
+
+#desktop[data-show-icons="false"] #desktop-icons {
+    display: none;
+}
+
+.desktop-selection-box {
+    position: absolute;
+    z-index: 2;
+
+    background: rgba(180, 180, 180, 0.08);
+    border: 1px solid #666666;
+
+    pointer-events: none;
+}
+
+.desktop-drag-preview {
+    position: fixed;
+    z-index: 200;
+
+    padding: 6px 10px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    font-size: 12px;
+    color: var(--text);
+
+    pointer-events: none;
+}
+
+/* Empty space shouldn't block clicks on the desktop. */
+#window-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: var(--taskbar-height);
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+#window-area>* {
+    pointer-events: auto;
+}
+
+.snap-preview {
+    position: absolute;
+    z-index: 5;
+
+    background: rgba(200, 200, 200, 0.06);
+    border: 1px solid #555555;
+    border-radius: 3px;
+
+    pointer-events: none !important;
+}
+
+.snap-preview[data-position="left"] {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+}
+
+.snap-preview[data-position="right"] {
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 50%;
+}
+
+.snap-preview[data-position="top"] {
+    inset: 0;
+}
+
+.desktop-watermark {
+    position: absolute;
+    right: 18px;
+    bottom: calc(var(--taskbar-height) + 16px);
+
+    color: #666666;
+    font-size: 11px;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+#desktop[data-taskbar-position="top"] #desktop-icons,
+#desktop[data-taskbar-position="top"] #window-area {
+    top: var(--taskbar-height);
+    bottom: 0;
+}
+
+#desktop[data-taskbar-position="left"] #desktop-icons,
+#desktop[data-taskbar-position="left"] #window-area {
+    left: var(--taskbar-height);
+    bottom: 0;
+}
+
+#desktop[data-taskbar-position="right"] #desktop-icons,
+#desktop[data-taskbar-position="right"] #window-area {
+    right: var(--taskbar-height);
+    bottom: 0;
+}
+
+@media (max-width: 600px) {
+    #desktop {
+        --icon-width: 66px;
+        --icon-height: 74px;
+        --icon-size: 28px;
+        --icon-gap: 5px;
+        --desktop-padding: 8px;
+    }
+
+    .desktop-icon-label {
+        font-size: 10px;
+    }
+}
